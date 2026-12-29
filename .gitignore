@@ -1,0 +1,8 @@
+*.pdf
+.env
+.env.*
+__pycache__/
+*.pyc
+private/
+dist/private-knowledge.json
+.DS_Store

@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="color-scheme" content="light"><title>CubeMentor AI — TM1 Learning Studio</title><link rel="stylesheet" href="styles.css"></head>
+<body>
+<div class="app">
+<aside id="sidebar">
+  <a class="brand" href="#home"><div class="logo"><svg viewBox="0 0 40 40" fill="none"><path d="M20 5 34 13v14l-14 8L6 27V13L20 5Z" stroke="currentColor" stroke-width="2.4"/><path d="m6 13 14 8 14-8M20 21v14M13 9l14 8v7" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/></svg></div><div><strong>CubeMentor<span> AI</span></strong><small>TM1 learning studio</small></div></a>
+  <nav aria-label="Main navigation"><p>WORKSPACE</p>
+    <a href="#home" data-nav="home"><i data-icon="home"></i> Overview</a>
+    <a href="#learn" data-nav="learn"><i data-icon="book"></i> Learning path</a>
+    <a href="#tutor" data-nav="tutor"><i data-icon="chat"></i> Study tutor</a>
+    <a href="#lab" data-nav="lab"><i data-icon="cube"></i> Practice lab</a>
+    <a href="#quiz" data-nav="quiz"><i data-icon="check"></i> Knowledge check</a>
+    <a href="#rag" data-nav="rag"><i data-icon="network"></i> RAG explorer</a>
+  </nav>
+  <div class="side-bottom"><div class="source-mini"><i data-icon="file"></i><div><strong>Demo notes</strong><small id="source-mini">Loading knowledge index...</small></div></div><div class="profile"><div class="avatar">S</div><div><strong>Study workspace</strong><small>Portfolio demo</small></div></div></div>
+</aside>
+<main><header class="topbar"><button id="menu" aria-label="Toggle menu"><i data-icon="menu"></i></button><span id="breadcrumb">Overview</span><div class="top-right"><span class="online"><span></span> Portfolio demo</span><button class="subtle" id="quickAsk"><i data-icon="search"></i> Ask tutor</button></div></header>
+<div id="content" tabindex="-1" class="content"></div></main></div>
+<div id="toast" role="status"></div>
+<script src="lessons.js"></script><script src="app.js"></script>
+</body></html>

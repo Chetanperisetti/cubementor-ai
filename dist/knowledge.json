@@ -1,0 +1,234 @@
+{
+  "name": "Original CubeMentor Learning Notes",
+  "title": "CubeMentor original TM1 notes",
+  "pages": 14,
+  "chunks": [
+    {
+      "id": 1,
+      "page": 1,
+      "label": "Planning Analytics fundamentals",
+      "unit": 1,
+      "text": "Planning Analytics fundamentals. IBM Planning Analytics uses the TM1 multidimensional engine to support planning, budgeting and analysis. A server maintains models in memory; clients connect to view or change authorized data. This lets analysts work with calculations and different business scenarios rather than static reports. Server: manages cubes, dimensions, rules and security. Client: the interface used to explore or update the model. Memory: data and much model processing are handled in memory; persistence still matters."
+    },
+    {
+      "id": 2,
+      "page": 1,
+      "label": "Planning Analytics fundamentals",
+      "unit": 1,
+      "text": "Planning Analytics fundamentals. Example: A finance team updates monthly budget assumptions and immediately sees how those changes affect totals across regions. Practice task: Describe how the server and client work together when you change a forecast value."
+    },
+    {
+      "id": 3,
+      "page": 2,
+      "label": "Dimensions & hierarchies",
+      "unit": 2,
+      "text": "Dimensions & hierarchies. A dimension is an organized list of members that describe one aspect of data. For example, Product, Month and Region are dimensions. Leaf members represent individual items; consolidated members combine descendants. Attributes describe members without becoming cube coordinates. Numeric leaf elements can hold numeric values when used in a cube. Consolidated elements aggregate children using weights. Attributes add descriptive metadata, such as a product category or display name."
+    },
+    {
+      "id": 4,
+      "page": 2,
+      "label": "Dimensions & hierarchies",
+      "unit": 2,
+      "text": "Dimensions & hierarchies. Example: Total India = Andhra Pradesh + Telangana. If Andhra Pradesh has 30 sales and Telangana has 40, the total is 70 for the same other dimensions. Practice task: Use the hierarchy lab to make a total with two child elements and adjust a weight."
+    },
+    {
+      "id": 5,
+      "page": 2,
+      "label": "Dimensions & hierarchies",
+      "unit": 2,
+      "text": "What is a dimension? A dimension is a collection of organized members describing one aspect of a planning model. A hierarchy groups members into parents and children. A product dimension might contain Laptop, Mobile and All Products. The members represent coordinates in a cube, and the parent consolidates related leaf members."
+    },
+    {
+      "id": 6,
+      "page": 3,
+      "label": "Cubes, views & pick lists",
+      "unit": 3,
+      "text": "Cubes, views & pick lists. A cube holds data at intersections of dimensions. A cell can be identified by choosing one member from each dimension. A view selects subsets of dimension members and arranges them for analysis. A pick list restricts or guides allowed string inputs. A cube model starts with a business question and appropriate dimensions. Dimension ordering can affect model design and performance. A view is a presentation of cube data, not necessarily a separate copy of it."
+    },
+    {
+      "id": 7,
+      "page": 3,
+      "label": "Cubes, views & pick lists",
+      "unit": 3,
+      "text": "Cubes, views & pick lists. Example: A Sales cube can contain Product × Region × Period × Measure. Laptop, India, Jan, Units identifies one cell. Practice task: Open the cube lab, choose a region and period, and edit sales inputs."
+    },
+    {
+      "id": 8,
+      "page": 3,
+      "label": "Cubes, views & pick lists",
+      "unit": 3,
+      "text": "What is a cube? A cube is a multidimensional structure that stores data at intersections of members. For example, select January, India, Laptop and Revenue to identify one sales cell. A view displays selected rows and columns without making another copy of the underlying cube."
+    },
+    {
+      "id": 9,
+      "page": 4,
+      "label": "Load & maintain data",
+      "unit": 4,
+      "text": "Load & maintain data. TurboIntegrator (TI) processes automate model changes and data movement. A process can read a source, map its fields, and write data to the model. TI uses procedures such as Prolog, Metadata, Data and Epilog for different stages of the job. Prolog: initialize and prepare the process. Metadata: manage model structure for source records. Data: process source records and write values; Epilog finishes the job."
+    },
+    {
+      "id": 10,
+      "page": 4,
+      "label": "Load & maintain data",
+      "unit": 4,
+      "text": "Load & maintain data. Example: Load product, region, units and price from a CSV into the corresponding Sales cube cells. Choose whether repeated rows replace or accumulate. Practice task: Paste CSV rows into the TI simulator, run the import, and review validation errors."
+    },
+    {
+      "id": 11,
+      "page": 4,
+      "label": "Load & maintain data",
+      "unit": 4,
+      "text": "What is TurboIntegrator? TurboIntegrator is an extract, transform and load tool in TM1. A process can initialize variables, handle model structures, read rows and write target values, then finish with cleanup and reporting. Validate source columns, target dimension members and expected output."
+    },
+    {
+      "id": 12,
+      "page": 5,
+      "label": "Business rules",
+      "unit": 5,
+      "text": "Business rules. Rules define derived values in a cube, such as revenue or gross margin. Scope controls where a statement applies. A leaf-level calculation needs different consideration from a consolidated calculation, especially when ratios or prices should not be summed. Use a rule to express reusable business logic rather than manually entering calculated measures. A rule area identifies the cells affected. Consider the intended behavior at consolidated levels."
+    },
+    {
+      "id": 13,
+      "page": 5,
+      "label": "Business rules",
+      "unit": 5,
+      "text": "Business rules. Example: Revenue is Units × Price. Gross profit is Revenue − Cost. The margin percentage is Gross profit ÷ Revenue, with zero handled explicitly. Practice task: Run the rule lab and compare leaf revenue with aggregate revenue."
+    },
+    {
+      "id": 14,
+      "page": 6,
+      "label": "Feeders & rule optimization",
+      "unit": 6,
+      "text": "Feeders & rule optimization. Many planning cubes are sparse, meaning most possible cells contain no meaningful data. TM1 can skip empty cells when consolidating. Rules can calculate values in cells that have no stored inputs, so feeders identify rule-calculated cells that must be considered by sparse consolidation when SKIPCHECK is used. A feeder flags cells for consideration; it does not compute the rule value. Underfeeding can lead to incorrect consolidations. Overfeeding can increase resource usage; design and test carefully."
+    },
+    {
+      "id": 15,
+      "page": 6,
+      "label": "Feeders & rule optimization",
+      "unit": 6,
+      "text": "Feeders & rule optimization. Example: If Units drive Revenue, a feeder from a nonzero Units input can flag the corresponding Revenue cell. Actual feeder design depends on the rule and model. Practice task: Toggle missing feeders in the feeder lab and observe the consolidated result."
+    },
+    {
+      "id": 16,
+      "page": 6,
+      "label": "Feeders & rule optimization",
+      "unit": 6,
+      "text": "What are feeders? A feeder flags a rule-calculated cell for sparse consolidation. A feeder does not compute the result. When SKIPCHECK is used, missing feeder flags can omit required cells from consolidated totals, while excessive feeding can consume more resources."
+    },
+    {
+      "id": 17,
+      "page": 7,
+      "label": "Transfer data & chores",
+      "unit": 7,
+      "text": "Transfer data & chores. TI can transfer values between cubes whose dimensions differ by mapping source coordinates to target coordinates. Processes can also create subsets or export data. Chores group and schedule processes in the real TM1 environment. Map dimensions intentionally before moving data. Decide whether to replace, accumulate or clear target data. Use chores for scheduled sequences, validate each process independently."
+    },
+    {
+      "id": 18,
+      "page": 7,
+      "label": "Transfer data & chores",
+      "unit": 7,
+      "text": "Transfer data & chores. Example: Copy an Actual version into Budget for a starting forecast, then let planners edit Budget without altering Actual. Practice task: Make a CSV import twice in the TI simulator using Replace and Accumulate, and compare results."
+    },
+    {
+      "id": 19,
+      "page": 8,
+      "label": "Drill-through analysis",
+      "unit": 8,
+      "text": "Drill-through analysis. A drill path lets an analyst investigate related data from a selected cell. A drill-through process can connect to a cube view or a related data source. The context passed to a drill process needs to match the chosen intersection. Choose drill targets that explain the summary. Pass the required context and filter details. Review security; related records should not disclose unauthorized data."
+    },
+    {
+      "id": 20,
+      "page": 8,
+      "label": "Drill-through analysis",
+      "unit": 8,
+      "text": "Drill-through analysis. Example: A regional revenue total can lead to related product or transaction detail explaining where the amount came from. Practice task: From the cube lab, compare a region total with all underlying product rows."
+    },
+    {
+      "id": 21,
+      "page": 9,
+      "label": "Advanced modeling",
+      "unit": 9,
+      "text": "Advanced modeling. Advanced models can separate drivers and assumptions into dedicated cubes. Rules can look up values from other cubes, while spread profiles define how a total is distributed. Attributes can help map members across related structures. Separate assumptions from operational data when that improves maintenance. Use explicit mappings for inter-cube lookups. Confirm that allocation weights sum to the intended total."
+    },
+    {
+      "id": 22,
+      "page": 9,
+      "label": "Advanced modeling",
+      "unit": 9,
+      "text": "Advanced modeling. Example: Distribute an annual marketing budget over months using allocation percentages, then investigate rounding differences. Practice task: Try the allocation lab and observe how relative weights control the resulting values."
+    },
+    {
+      "id": 23,
+      "page": 10,
+      "label": "Currency conversion",
+      "unit": 10,
+      "text": "Currency conversion. Currency conversion combines a local amount with an exchange rate chosen for the appropriate period, currency and scenario. Rate direction matters; decide whether the model stores reporting units per local unit or the inverse. Separate amounts and rates to simplify updates. Select the correct period and conversion direction. Validate totals when different currencies or rate types are combined."
+    },
+    {
+      "id": 24,
+      "page": 10,
+      "label": "Currency conversion",
+      "unit": 10,
+      "text": "Currency conversion. Example: If INR per USD is 83, an amount of USD 100 converts to INR 8,300 using multiplication by 83. Practice task: Change local amount and rate in the currency lab; compare results."
+    },
+    {
+      "id": 25,
+      "page": 11,
+      "label": "Fiscal time modeling",
+      "unit": 11,
+      "text": "Fiscal time modeling. A planning model needs an explicit time structure matched to business reporting. Separate Year and Month dimensions can be useful; a continuous Period dimension can make period-to-period relationships easier to navigate. Model the organization's fiscal start and reporting periods. Choose time hierarchies aligned to analysis needs. Test previous-period and year-over-year calculations across boundaries."
+    },
+    {
+      "id": 26,
+      "page": 11,
+      "label": "Fiscal time modeling",
+      "unit": 11,
+      "text": "Fiscal time modeling. Example: For a fiscal year starting in April, April–June belong to the first fiscal quarter. Define the naming convention so users understand the year label. Practice task: Use the fiscal calendar lab to compare April and January fiscal starts."
+    },
+    {
+      "id": 27,
+      "page": 12,
+      "label": "Deploy planning applications",
+      "unit": 12,
+      "text": "Deploy planning applications. A planning application presents model data and business tasks to users. Workflow and access rules can determine who contributes, reviews or administers a planning submission. Deployment includes testing permissions and the actual planning process. Contributor: enters and submits assigned data. Reviewer: reviews applicable submissions. Administrator: manages application setup and access."
+    },
+    {
+      "id": 28,
+      "page": 12,
+      "label": "Deploy planning applications",
+      "unit": 12,
+      "text": "Deploy planning applications. Example: A department planner submits an expense budget for review; a manager approves or requests changes according to the workflow. Practice task: Choose contributor and reviewer actions in the workflow lab."
+    },
+    {
+      "id": 29,
+      "page": 13,
+      "label": "Model tuning",
+      "unit": 13,
+      "text": "Model tuning. Performance tuning begins by measuring actual behavior. Cubes, dimensionality, sparsity, rules, feeders, data loading and memory use can all influence how the model runs. Change one factor at a time and validate correctness. Measure baseline behavior before optimization. Test both calculation correctness and performance. Avoid blanket tuning changes without understanding the model."
+    },
+    {
+      "id": 30,
+      "page": 13,
+      "label": "Model tuning",
+      "unit": 13,
+      "text": "Model tuning. Example: Investigate a slow consolidated view by comparing its scope and rule behavior with a leaf-level view. Practice task: Revisit the feeder lab and explain why missing and excess feeders are different problems."
+    },
+    {
+      "id": 31,
+      "page": 14,
+      "label": "Common model structures",
+      "unit": 14,
+      "text": "Common model structures. Planning models organize business data into structures that support input, calculation and reporting. Recognize the grain of source data, related dimensions, and how assumptions flow into calculated results. Define each cube's grain and purpose. Share conformed dimensions where appropriate. Use clear names and document relationships between cubes."
+    },
+    {
+      "id": 32,
+      "page": 14,
+      "label": "Common model structures",
+      "unit": 14,
+      "text": "Common model structures. Example: A Sales cube and an Expense cube may share Period, Region and Version but have different measures and business-specific dimensions. Practice task: Design two related cubes on paper and explain their shared dimensions."
+    }
+  ],
+  "sourceType": "demo",
+  "chunkWords": 160,
+  "overlapWords": 30
+}
